@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishan & Alpana — Wedding Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5528576827732183" crossorigin="anonymous"></script>
+<style>
+:root{--gold:#b8860b;--gold-light:#d4a843;--gold-pale:#f5e6c0;--rose:#8b3a52;--rose-light:#c4728a;--cream:#fdf8f0;--warm:#f9f1e3;--ink:#1e1208;--ink-mid:#5a3e28;--ink-soft:#9b7355;--border:rgba(184,134,11,0.18);--shadow:0 8px 40px rgba(30,18,8,0.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden}
+.mandala-bg{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.04}
+.mandala-bg svg{position:absolute}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;background:linear-gradient(145deg,#1e1208,#3d2010 50%,#1e1208);display:flex;align-items:center;justify-content:center;z-index:1000}
+.login-wrap{text-align:center;padding:3rem 2.5rem;width:380px}
+.login-ornament{font-size:2rem;margin-bottom:1rem;color:var(--gold-light);letter-spacing:.2em}
+.login-names{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:#f5e6c0;line-height:1.15;margin-bottom:.4rem}
+.login-names em{font-style:italic;color:var(--gold-light)}
+.login-sub{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,230,192,.45);margin-bottom:2rem}
+.login-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 2rem}
+.login-wrap input{width:100%;padding:.85rem 1.2rem;border:1px solid rgba(184,134,11,.35);border-radius:4px;background:rgba(255,255,255,.07);color:#f5e6c0;font-family:'Jost',sans-serif;font-size:.9rem;outline:none;margin-bottom:1rem;transition:border-color .2s}
+.login-wrap input::placeholder{color:rgba(245,230,192,.35)}
+.login-wrap input:focus{border-color:var(--gold-light)}
+.btn-enter{width:100%;padding:.85rem;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-light);font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.btn-enter:hover{background:var(--gold);color:var(--ink)}
+.login-error{color:#f0a0a0;font-size:.78rem;margin-top:.6rem;display:none}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(160deg,#1e1208,#3a1a0a 40%,#2a1508);padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(184,134,11,.04) 0,rgba(184,134,11,.04) 1px,transparent 1px,transparent 16px),repeating-linear-gradient(-45deg,rgba(184,134,11,.04) 0,rgba(184,134,11,.04) 1px,transparent 1px,transparent 16px);pointer-events:none}
+.hero-ornament{font-size:1.1rem;letter-spacing:.4em;color:var(--gold);margin-bottom:1rem;opacity:.8}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,6vw,4.2rem);font-weight:300;color:#f5e6c0;line-height:1.1;margin-bottom:.5rem}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3em;color:var(--rose-light);padding:0 .3em}
+.hero-tagline{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,230,192,.45);margin-bottom:2rem}
+.hero-divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto;max-width:300px}
+.hero-divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-divider-line.r{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-divider span{color:var(--gold)}
+
+/* ── NAV ── */
+nav{background:var(--warm);border-bottom:1px solid var(--border);padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:.75rem;flex-wrap:wrap}
+.nav-albums{display:flex;gap:.4rem;flex-wrap:wrap;flex:1}
+.album-pill{padding:.35rem .9rem;border-radius:99px;border:1px solid var(--border);background:transparent;font-family:'Jost',sans-serif;font-size:.76rem;letter-spacing:.05em;color:var(--ink-soft);cursor:pointer;transition:all .2s}
+.album-pill:hover{border-color:var(--gold);color:var(--gold)}
+.album-pill.active{background:var(--ink);color:var(--gold-pale);border-color:var(--ink)}
+.album-pill-add{padding:.35rem .8rem;border-radius:99px;border:1px dashed var(--border);background:transparent;font-size:.76rem;color:var(--ink-soft);cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s}
+.album-pill-add:hover{border-color:var(--gold);color:var(--gold)}
+.nav-actions{display:flex;gap:.5rem;align-items:center;flex-shrink:0}
+.btn-nav{padding:.4rem .9rem;border:1px solid var(--border);border-radius:4px;background:transparent;font-family:'Jost',sans-serif;font-size:.76rem;color:var(--ink-mid);cursor:pointer;transition:all .2s}
+.btn-nav:hover{border-color:var(--gold);color:var(--gold)}
+.btn-nav-gold{padding:.4rem 1rem;border:1px solid var(--gold);border-radius:4px;background:var(--gold);color:#fff;font-family:'Jost',sans-serif;font-size:.76rem;cursor:pointer;transition:all .2s}
+.btn-nav-gold:hover{background:var(--gold-light)}
+.btn-face{padding:.4rem .9rem;border:1px solid var(--rose-light);border-radius:4px;background:transparent;font-family:'Jost',sans-serif;font-size:.76rem;color:var(--rose-light);cursor:pointer;transition:all .2s}
+.btn-face:hover{background:var(--rose-light);color:#fff}
+
+/* ── GALLERY ── */
+.gallery-wrap{max-width:1300px;margin:0 auto;padding:2.5rem 1.5rem}
+.gallery-header{display:flex;align-items:baseline;gap:.75rem;margin-bottom:1.75rem}
+.gallery-header h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400}
+.gallery-count{font-size:.78rem;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase}
+.photo-grid{columns:4;column-gap:10px}
+@media(max-width:900px){.photo-grid{columns:3}}
+@media(max-width:580px){.photo-grid{columns:2}}
+.photo-item{break-inside:avoid;margin-bottom:10px;border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#e8dbc9}
+.photo-item img{width:100%;display:block;transition:transform .35s}
+.photo-item:hover img{transform:scale(1.04)}
+.photo-hover{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,8,.75),transparent 55%);opacity:0;transition:opacity .25s;display:flex;flex-direction:column;justify-content:flex-end;padding:.75rem}
+.photo-item:hover .photo-hover{opacity:1}
+.photo-hover-name{color:rgba(245,230,192,.9);font-size:.75rem;flex:1;display:flex;align-items:flex-end}
+.photo-hover-dl{background:rgba(184,134,11,.25);border:1px solid rgba(184,134,11,.5);color:var(--gold-pale);border-radius:4px;padding:.28rem .55rem;font-size:.68rem;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s}
+.photo-hover-dl:hover{background:rgba(184,134,11,.45)}
+.match-badge{position:absolute;top:.5rem;right:.5rem;background:var(--rose);color:#fff;font-size:.62rem;padding:.18rem .45rem;border-radius:99px}
+
+/* ── EMPTY ── */
+.empty-state{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--ink-soft)}
+.empty-icon{font-size:3rem;margin-bottom:1rem;opacity:.4}
+.empty-state p{font-size:.9rem;line-height:1.7}
+
+/* ── MODALS ── */
+.modal-bg{position:fixed;inset:0;background:rgba(30,18,8,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:500}
+.modal-bg.open{display:flex;animation:fadeUp .25s ease}
+.modal-box{background:var(--warm);border:1px solid var(--border);border-radius:10px;padding:2rem;width:460px;max-width:94vw;box-shadow:0 24px 80px rgba(30,18,8,.25);max-height:92vh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.modal-head h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400}
+.modal-close{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--ink-soft)}
+.drop-zone{border:1.5px dashed var(--border);border-radius:8px;padding:2rem 1rem;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:.9rem}
+.drop-zone:hover,.drop-zone.over{border-color:var(--gold);background:rgba(184,134,11,.04)}
+.dz-icon{font-size:1.8rem;margin-bottom:.4rem;opacity:.6}
+.drop-zone p{font-size:.82rem;color:var(--ink-soft);line-height:1.6}
+.drop-zone strong{color:var(--gold)}
+.modal-box select,.modal-box input[type=text]{width:100%;padding:.6rem .9rem;border:1px solid var(--border);border-radius:5px;font-family:'Jost',sans-serif;font-size:.85rem;background:var(--cream);color:var(--ink);outline:none;margin-bottom:.75rem}
+.modal-box select:focus,.modal-box input:focus{border-color:var(--gold)}
+.queue{max-height:100px;overflow-y:auto;margin-bottom:.75rem}
+.queue-item{display:flex;align-items:center;gap:.5rem;padding:.25rem 0;font-size:.76rem;color:var(--ink-soft);border-bottom:1px solid var(--border)}
+.queue-item:last-child{border:none}
+.q-icon{color:var(--gold)}
+.btn-pm{width:100%;padding:.72rem;border:1px solid var(--gold);border-radius:5px;background:var(--ink);color:var(--gold-pale);font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:.1em;cursor:pointer;transition:all .2s;margin-top:.2rem}
+.btn-pm:hover{background:var(--gold);color:var(--ink)}
+.btn-pm:disabled{opacity:.4;cursor:not-allowed}
+.prog-wrap{display:none;margin-bottom:.75rem}
+.prog-label{font-size:.75rem;color:var(--ink-soft);margin-bottom:.3rem}
+.prog-track{background:rgba(184,134,11,.12);border-radius:99px;height:5px;overflow:hidden}
+.prog-bar{height:100%;background:var(--gold);border-radius:99px;transition:width .3s;width:0}
+
+/* ── CAMERA FACE SCANNER (startup) ── */
+#face-scan-screen{position:fixed;inset:0;background:linear-gradient(145deg,#0d0805,#2a1208 60%,#0d0805);display:flex;align-items:center;justify-content:center;z-index:900;flex-direction:column}
+.scan-wrap{width:420px;max-width:94vw;text-align:center;padding:2rem 1.5rem}
+.scan-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:#f5e6c0;margin-bottom:.25rem}
+.scan-title em{font-style:italic;color:var(--gold-light)}
+.scan-sub{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,230,192,.4);margin-bottom:1.5rem}
+.cam-viewport{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1.5px solid rgba(184,134,11,.3);background:#000;aspect-ratio:4/3}
+#cam-video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.cam-overlay{position:absolute;inset:0;pointer-events:none}
+/* corner guides */
+.cam-overlay::before,.cam-overlay::after{content:'';position:absolute;width:40px;height:40px;border-color:var(--gold-light);border-style:solid;border-width:0}
+.cam-overlay::before{top:14px;left:14px;border-top-width:2px;border-left-width:2px;border-radius:4px 0 0 0}
+.cam-overlay::after{bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px;border-radius:0 0 4px 0}
+.cam-corner-tr,.cam-corner-bl{position:absolute;width:40px;height:40px;border-color:var(--gold-light);border-style:solid;border-width:0}
+.cam-corner-tr{top:14px;right:14px;border-top-width:2px;border-right-width:2px;border-radius:0 4px 0 0}
+.cam-corner-bl{bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px;border-radius:0 0 0 4px}
+/* scan line animation */
+.scan-line{position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);animation:scanMove 2.2s ease-in-out infinite;opacity:.7}
+@keyframes scanMove{0%{top:15%}50%{top:80%}100%{top:15%}}
+/* face ring */
+.face-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:140px;height:160px;border:2px solid rgba(212,168,67,.35);border-radius:50%;pointer-events:none}
+.face-ring::after{content:'';position:absolute;inset:-6px;border:1px dashed rgba(212,168,67,.15);border-radius:50%;animation:ringPulse 2s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.7;transform:scale(1.04)}}
+
+.scan-hint{font-size:.78rem;color:rgba(245,230,192,.5);margin:.85rem 0 .5rem;line-height:1.55}
+#cam-status{font-size:.78rem;padding:.65rem .9rem;border-radius:6px;margin:.4rem 0;min-height:2rem;display:flex;align-items:center;justify-content:center;gap:.4rem;line-height:1.65;text-align:center}
+#cam-status.busy{color:var(--gold-light);background:rgba(184,134,11,.1)}
+#cam-status.ok{color:#4caf50;background:rgba(76,175,80,.1)}
+#cam-status.err{color:var(--rose-light);background:rgba(139,58,82,.1)}
+
+.scan-btns{display:flex;gap:.75rem;margin-top:.9rem;flex-wrap:wrap}
+#snap-btn{flex:1;padding:.75rem;border:1px solid var(--gold);border-radius:6px;background:var(--ink);color:var(--gold-pale);font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:.1em;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.45rem}
+#snap-btn:hover:not(:disabled){background:var(--gold);color:var(--ink)}
+#snap-btn:disabled{opacity:.35;cursor:not-allowed}
+#skip-btn{padding:.75rem 1.1rem;border:1px solid rgba(245,230,192,.18);border-radius:6px;background:transparent;color:rgba(245,230,192,.45);font-family:'Jost',sans-serif;font-size:.78rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+#skip-btn:hover{border-color:rgba(245,230,192,.35);color:rgba(245,230,192,.7)}
+
+/* snap flash */
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:999;transition:opacity .08s}
+.flash.on{opacity:.6}
+
+/* hidden canvas for capture */
+#snap-canvas{display:none}
+
+/* ── FACE MODAL (nav button) ── */
+.tab-row{display:flex;gap:.5rem;margin-bottom:1.25rem}
+.cam-zone{border:1.5px dashed var(--border);border-radius:8px;overflow:hidden;position:relative;margin-bottom:.75rem;background:#000;aspect-ratio:4/3}
+#modal-video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.modal-cam-overlay{position:absolute;inset:0;pointer-events:none}
+.modal-cam-overlay::before,.modal-cam-overlay::after{content:'';position:absolute;width:30px;height:30px;border-color:var(--gold);border-style:solid;border-width:0}
+.modal-cam-overlay::before{top:10px;left:10px;border-top-width:2px;border-left-width:2px;border-radius:3px 0 0 0}
+.modal-cam-overlay::after{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px;border-radius:0 0 3px 0}
+.modal-scan-line{position:absolute;left:8px;right:8px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:scanMove 2s ease-in-out infinite;opacity:.6}
+.modal-face-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:100px;height:115px;border:1.5px solid rgba(212,168,67,.3);border-radius:50%;pointer-events:none}
+.selfie-zone{border:1.5px dashed var(--border);border-radius:8px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:.75rem}
+.selfie-zone:hover{border-color:var(--rose-light)}
+.selfie-icon{font-size:2rem;margin-bottom:.4rem;opacity:.5}
+.selfie-zone p{font-size:.8rem;color:var(--ink-soft)}
+.selfie-zone img{max-width:100%;max-height:160px;border-radius:6px;display:none;margin:0 auto}
+.face-status{font-size:.8rem;color:var(--ink-soft);text-align:center;padding:.65rem;background:rgba(184,134,11,.05);border-radius:6px;margin:.6rem 0;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.face-status.ok{color:#2d7a2d;background:rgba(45,122,45,.06)}
+.face-status.err{color:var(--rose);background:rgba(139,58,82,.06)}
+.face-status.busy{color:var(--gold)}
+.face-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:250px;overflow-y:auto;margin-top:.5rem}
+.face-thumb{border-radius:5px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+.face-thumb:hover{border-color:var(--rose-light)}
+.face-thumb img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.cluster-label{font-size:.74rem;color:var(--ink-soft);margin:.75rem 0 .35rem;letter-spacing:.06em}
+.cluster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:200px;overflow-y:auto;background:rgba(184,134,11,.03);border:1px solid var(--border);border-radius:7px;padding:.4rem}
+.cluster-thumb{border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.cluster-thumb:hover{transform:scale(1.06)}
+.cluster-thumb img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.modal-snap-btn{width:100%;padding:.65rem;border:1px solid var(--rose-light);border-radius:5px;background:transparent;color:var(--rose-light);font-family:'Jost',sans-serif;font-size:.82rem;cursor:pointer;transition:all .2s;margin-bottom:.5rem}
+.modal-snap-btn:hover{background:var(--rose-light);color:#fff}
+.modal-snap-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* captured preview */
+.captured-preview{width:100%;border-radius:8px;display:none;margin-bottom:.75rem;max-height:160px;object-fit:cover}
+
+/* ── LIGHTBOX ── */
+#lightbox{position:fixed;inset:0;background:rgba(10,5,2,.95);z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center}
+#lightbox.open{display:flex;animation:fadeIn .2s ease}
+.lb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:linear-gradient(to bottom,rgba(10,5,2,.7),transparent)}
+.lb-name{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(245,230,192,.6);font-size:.92rem}
+.lb-btns{display:flex;gap:.5rem}
+.lb-btn{background:rgba(184,134,11,.15);border:1px solid rgba(184,134,11,.3);color:var(--gold-pale);border-radius:4px;padding:.35rem .85rem;font-size:.74rem;letter-spacing:.07em;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s}
+.lb-btn:hover{background:rgba(184,134,11,.35)}
+#lb-img{max-width:90vw;max-height:82vh;border-radius:6px;object-fit:contain;box-shadow:0 12px 60px rgba(0,0,0,.6)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(184,134,11,.12);border:1px solid rgba(184,134,11,.25);color:var(--gold-pale);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;transition:background .2s}
+.lb-nav:hover{background:rgba(184,134,11,.3)}
+#lb-prev{left:1.25rem}#lb-next{right:1.25rem}
+.lb-bottom{position:absolute;bottom:1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.lb-counter{color:rgba(245,230,192,.35);font-size:.74rem;letter-spacing:.1em}
+.ss-dots{display:flex;gap:5px}
+.ss-dot{width:6px;height:6px;border-radius:50%;background:rgba(245,230,192,.2);cursor:pointer;transition:background .2s}
+.ss-dot.active{background:var(--gold)}
+
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--ink);border:1px solid var(--gold);color:var(--gold-pale);padding:.65rem 1.2rem;border-radius:5px;font-size:.8rem;z-index:2000;transform:translateY(14px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(184,134,11,.25);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:.35rem}
+
+/* ── ADS ── */
+.ad-slot{width:100%;overflow:hidden;text-align:center;background:var(--warm);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ad-slot-hero{padding:.6rem 0}
+.ad-slot-infeed{max-width:1300px;margin:0 auto 1.5rem;padding:.6rem 1.5rem;background:transparent;border:none;border-top:1px solid var(--border)}
+.ad-slot-footer{padding:.75rem 0;background:var(--warm);border-top:1px solid var(--border);border-bottom:none;margin-top:2rem}
+.ad-label{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);opacity:.5;margin-bottom:.25rem}
+</style>
+</head>
+<body>
+
+<div class="mandala-bg" aria-hidden="true">
+  <svg width="560" height="560" style="top:-80px;right:-80px" viewBox="0 0 560 560">
+    <circle cx="280" cy="280" r="260" fill="none" stroke="#b8860b" stroke-width="1"/>
+    <circle cx="280" cy="280" r="190" fill="none" stroke="#b8860b" stroke-width=".5"/>
+    <circle cx="280" cy="280" r="110" fill="none" stroke="#b8860b" stroke-width="1"/>
+    <line x1="20" y1="280" x2="540" y2="280" stroke="#b8860b" stroke-width=".5"/>
+    <line x1="280" y1="20" x2="280" y2="540" stroke="#b8860b" stroke-width=".5"/>
+    <line x1="90" y1="90" x2="470" y2="470" stroke="#b8860b" stroke-width=".5"/>
+    <line x1="470" y1="90" x2="90" y2="470" stroke="#b8860b" stroke-width=".5"/>
+  </svg>
+</div>
+
+<!-- ═══ FLASH OVERLAY ═══ -->
+<div class="flash" id="flash"></div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-ornament">❧ ✦ ❧</div>
+    <div class="login-names"><em>Ishan</em> &amp; <em>Alpana</em></div>
+    <div class="login-sub">Sharma Wedding Gallery</div>
+    <div class="login-divider"></div>
+    <input type="password" id="pw-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryLogin()">
+    <button class="btn-enter" onclick="tryLogin()">Enter Gallery</button>
+    <p class="login-error" id="login-error">Incorrect password. Please try again.</p>
+  </div>
+</div>
+
+<!-- ═══ CAMERA FACE SCANNER (STARTUP) ═══ -->
+<div id="face-scan-screen" style="display:none">
+  <div class="scan-wrap">
+    <div class="login-ornament" style="margin-bottom:.5rem">📸</div>
+    <div class="scan-title">Find <em>Your</em> Photos</div>
+    <div class="scan-sub">Live face recognition — no upload needed</div>
+
+    <div class="cam-viewport" id="cam-viewport">
+      <video id="cam-video" autoplay muted playsinline></video>
+      <div class="cam-overlay">
+        <div class="cam-corner-tr"></div>
+        <div class="cam-corner-bl"></div>
+        <div class="scan-line"></div>
+        <div class="face-ring"></div>
+      </div>
+    </div>
+
+    <p class="scan-hint">Position your face in the oval &amp; click <strong style="color:var(--gold-light)">Capture &amp; Search</strong>.<br>Your photo stays in your browser — nothing is uploaded.</p>
+    <div id="cam-status" class="busy"><span class="spin"></span> Starting camera…</div>
+
+    <div class="scan-btns">
+      <button id="snap-btn" onclick="snapAndSearch()" disabled>
+        <span>📷</span> Capture &amp; Search
+      </button>
+      <button id="skip-btn" onclick="skipFaceScan()">Skip →</button>
+    </div>
+  </div>
+</div>
+<canvas id="snap-canvas"></canvas>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament">❧ ✦ ❧</div>
+  <h1 class="hero-title"><em>Ishan</em><span class="hero-amp">&amp;</span><em>Alpana</em></h1>
+  <div class="hero-tagline">Sharma Wedding — Treasured Memories</div>
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div><span>✦</span><div class="hero-divider-line r"></div>
+  </div>
+</div>
+
+<!-- ═══ AD SLOT 1 — Below Hero ═══ -->
+<div class="ad-slot ad-slot-hero">
+  <div class="ad-label">Advertisement</div>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5528576827732183"
+       data-ad-slot="auto"
+       data-ad-format="horizontal"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-albums" id="albums-bar">
+    <button class="album-pill active" onclick="filterAlbum('All',this)">All Photos</button>
+  </div>
+  <div class="nav-actions">
+    <span id="login-badge" style="display:none;align-items:center;gap:.3rem;font-size:.7rem;color:var(--gold);border:1px solid rgba(184,134,11,.3);border-radius:99px;padding:.25rem .7rem;letter-spacing:.06em">👑 Admin</span>
+    <button class="btn-face" onclick="openFaceModal()">🔍 Find My Photos</button>
+    <button class="btn-nav" onclick="startSlideshow()">▶ Slideshow</button>
+    <button class="btn-nav admin-only" onclick="openAlbumModal()" style="display:none">+ Album</button>
+    <button class="btn-nav-gold admin-only" onclick="openUpload()" style="display:none">+ Upload</button>
+  </div>
+</nav>
+
+<!-- ═══ GALLERY ═══ -->
+<div class="gallery-wrap">
+  <div class="gallery-header">
+    <h2 id="section-heading">All Photos</h2>
+    <span class="gallery-count" id="photo-count">0 photos</span>
+  </div>
+  <div class="photo-grid" id="photo-grid">
+
+  <!-- ═══ AD SLOT 2 — In-feed ═══ -->
+  <div style="break-inside:avoid;margin-bottom:10px;grid-column:1/-1">
+    <div class="ad-label" style="text-align:center;margin-bottom:.2rem">Advertisement</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5528576827732183"
+         data-ad-slot="auto"
+         data-ad-format="fluid"
+         data-ad-layout="in-article"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+    <div class="empty-state"><div class="empty-icon">🌸</div><p id="empty-msg">No photos yet.</p></div>
+  </div>
+</div>
+
+<!-- ═══ UPLOAD MODAL ═══ -->
+<div class="modal-bg" id="upload-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Upload Photos to Cloudinary</h3>
+      <button class="modal-close" onclick="closeUpload()">✕</button>
+    </div>
+    <div class="drop-zone" id="drop-zone"
+      onclick="document.getElementById('file-input').click()"
+      ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+      <div class="dz-icon">📂</div>
+      <p><strong>Click to browse</strong> or drag &amp; drop photos here<br>JPG · PNG · WEBP — select multiple at once</p>
+    </div>
+    <input type="file" id="file-input" multiple accept="image/*" style="display:none" onchange="onFileSelect(event)">
+    <select id="upload-album"><option value="general">— Select album —</option></select>
+    <div class="queue" id="upload-queue"></div>
+    <div class="prog-wrap" id="prog-wrap">
+      <div class="prog-label" id="prog-label">Uploading...</div>
+      <div class="prog-track"><div class="prog-bar" id="prog-bar"></div></div>
+    </div>
+    <button class="btn-pm" id="do-upload-btn" onclick="doUpload()" disabled>Upload to Cloudinary ☁</button>
+  </div>
+</div>
+
+<!-- ═══ NEW ALBUM MODAL ═══ -->
+<div class="modal-bg" id="album-modal">
+  <div class="modal-box" style="width:320px">
+    <div class="modal-head">
+      <h3>New Album</h3>
+      <button class="modal-close" onclick="closeAlbumModal()">✕</button>
+    </div>
+    <input type="text" id="album-name-input" placeholder="e.g. Haldi · Pheras · Reception" maxlength="30">
+    <button class="btn-pm" onclick="createAlbum()">Create Album</button>
+  </div>
+</div>
+
+<!-- ═══ FACE FINDER MODAL (nav) ═══ -->
+<div class="modal-bg" id="face-modal">
+  <div class="modal-box" style="width:500px">
+    <div class="modal-head">
+      <h3>🔍 Find My Photos</h3>
+      <button class="modal-close" onclick="closeFaceModal()">✕</button>
+    </div>
+    <p style="font-size:.8rem;color:var(--ink-soft);margin-bottom:1rem;line-height:1.65">Face recognition runs entirely in your browser — no photos are sent anywhere. Use your live camera to snap a photo, then we'll find every photo you appear in.</p>
+
+    <div class="tab-row">
+      <button class="album-pill active" id="tab-a" onclick="switchFaceTab('camera')">📷 Live Camera</button>
+      <button class="album-pill" id="tab-b" onclick="switchFaceTab('browse')">Browse by Face</button>
+    </div>
+
+    <!-- CAMERA TAB -->
+    <div id="face-tab-camera">
+      <div class="cam-zone" id="modal-cam-zone">
+        <video id="modal-video" autoplay muted playsinline></video>
+        <div class="modal-cam-overlay">
+          <div class="modal-scan-line"></div>
+          <div class="modal-face-ring"></div>
+        </div>
+      </div>
+      <img id="modal-captured" class="captured-preview" src="" alt="Captured face">
+      <button class="modal-snap-btn" id="modal-snap-btn" onclick="modalSnap()" disabled>📷 Take Photo &amp; Find Me</button>
+      <button class="btn-pm" id="modal-find-btn" onclick="findMyPhotos()" disabled style="margin-top:0">Search with This Photo</button>
+      <div id="face-status" class="face-status" style="display:none"></div>
+      <div class="face-grid" id="face-results"></div>
+    </div>
+
+    <!-- BROWSE TAB -->
+    <div id="face-tab-browse" style="display:none">
+      <div id="browse-status" class="face-status busy" style="display:none"></div>
+      <div id="browse-clusters"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div id="lightbox">
+  <div class="lb-top">
+    <span class="lb-name" id="lb-name"></span>
+    <div class="lb-btns">
+      <button class="lb-btn" id="lb-ss-btn" onclick="toggleSS()">▶ Slideshow</button>
+      <button class="lb-btn" onclick="downloadCurrent()">⬇ Download</button>
+      <button class="lb-btn" onclick="closeLightbox()">✕ Close</button>
+    </div>
+  </div>
+  <button class="lb-nav" id="lb-prev" onclick="navLB(-1)">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav" id="lb-next" onclick="navLB(1)">›</button>
+  <div class="lb-bottom">
+    <div class="ss-dots" id="ss-dots"></div>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+</div>
+
+<!-- ═══ AD SLOT 3 — Footer ═══ -->
+<div class="ad-slot ad-slot-footer">
+  <div class="ad-label">Advertisement</div>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-5528576827732183"
+       data-ad-slot="auto"
+       data-ad-format="horizontal"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONFIG — Cloudinary credentials
+// ═══════════════════════════════════════════════
+const CLOUD       = 'drorj845g';
+const PRESET      = 'vishesh';
+const GUEST_PASS  = 'sharma2024';   // ← guest password (view only)
+const ADMIN_PASS  = 'ishan@admin';  // ← your private admin password (upload access)
+const BASE_URL    = `https://res.cloudinary.com/${CLOUD}/image/upload`;
+const UP_URL   = `https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`;
+const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model';
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let photos        = JSON.parse(localStorage.getItem('wp_meta_v3') || '[]');
+let albums        = JSON.parse(localStorage.getItem('wp_albums_v3') || '["Haldi","Mehendi","Sangeet","Wedding Ceremony","Reception"]');
+let currentAlbum  = 'All';
+let pendingFiles  = [];
+let visiblePhotos = [];
+let lbIdx         = 0;
+let ssTimer       = null;
+let faceReady     = false;
+let isAdmin       = false;   // true only when logged in with admin password
+
+// Camera streams
+let startupStream  = null;   // camera on the startup screen
+let modalStream    = null;   // camera inside the face modal
+let capturedDataURL = null;  // captured selfie image data
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+const imgUrl  = (id, w=600) => `${BASE_URL}/q_auto,f_auto,w_${w}/${id}`;
+const imgFull = (id)         => `${BASE_URL}/q_auto,f_auto/${id}`;
+const saveMeta  = ()         => localStorage.setItem('wp_meta_v3',  JSON.stringify(photos));
+const saveAlbms = ()         => localStorage.setItem('wp_albums_v3', JSON.stringify(albums));
+const toast = msg => {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+};
+function loadImg(src) {
+  return new Promise((res, rej) => {
+    const i = new Image(); i.crossOrigin = 'anonymous';
+    i.onload = () => res(i); i.onerror = rej; i.src = src;
+  });
+}
+function flash() {
+  const f = document.getElementById('flash');
+  f.classList.add('on');
+  setTimeout(() => f.classList.remove('on'), 180);
+}
+
+// ═══════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════
+function tryLogin() {
+  const val = document.getElementById('pw-input').value;
+  if (val === ADMIN_PASS || val === GUEST_PASS) {
+    isAdmin = (val === ADMIN_PASS);
+    document.getElementById('login-screen').style.display = 'none';
+    // Show/hide admin-only elements
+    document.querySelectorAll('.admin-only').forEach(el => {
+      el.style.display = isAdmin ? '' : 'none';
+    });
+    if (isAdmin) {
+      document.getElementById('login-badge').style.display = 'inline-flex';
+    }
+    // Fix initial empty state message
+    const em = document.getElementById('empty-msg');
+    if (em) em.innerHTML = isAdmin
+      ? 'No photos yet.<br>Click <strong>+ Upload</strong> to add your wedding memories!'
+      : 'No photos yet.<br>Check back soon! 🌸';
+    showFaceScanScreen();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+  }
+}
+
+// ═══════════════════════════════════════════════
+// STARTUP FACE SCANNER
+// ═══════════════════════════════════════════════
+async function showFaceScanScreen() {
+  const screen = document.getElementById('face-scan-screen');
+  screen.style.display = 'flex';
+  const st = document.getElementById('cam-status');
+  const btn = document.getElementById('snap-btn');
+
+  try {
+    startupStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    });
+    const vid = document.getElementById('cam-video');
+    vid.srcObject = startupStream;
+    await vid.play();
+    st.className = 'ok';
+    st.innerHTML = '✓ Camera ready — centre your face &amp; capture';
+    btn.disabled = false;
+  } catch(e) {
+    st.className = 'err';
+    const isHTTP = location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
+    const isFile = location.protocol === 'file:';
+    if (isFile) {
+      st.innerHTML = '📁 File opened directly from your computer — camera won\'t work this way.<br><br>Please host this file online (e.g. <strong>Netlify</strong>) or open via <strong>Live Server</strong> in VS Code.';
+    } else if (isHTTP) {
+      st.innerHTML = '🔒 Camera requires a secure connection (<strong>HTTPS</strong>).<br><br>Please host this site on HTTPS (Netlify, GitHub Pages, etc.) for camera to work.';
+    } else if (e.name === 'NotAllowedError') {
+      st.innerHTML = '🚫 Camera permission was denied.<br><br>Click the <strong>🔒 lock icon</strong> in your browser address bar → set Camera to <strong>Allow</strong> → then refresh the page.';
+    } else if (e.name === 'NotFoundError') {
+      st.innerHTML = '📷 No camera found on this device.<br><br>Please use a device with a camera, or skip this step.';
+    } else {
+      st.innerHTML = '⚠ Could not access camera. Try refreshing the page, or skip this step.';
+    }
+    btn.disabled = true;
+  }
+}
+
+async function snapAndSearch() {
+  const vid    = document.getElementById('cam-video');
+  const canvas = document.getElementById('snap-canvas');
+  const st     = document.getElementById('cam-status');
+  const btn    = document.getElementById('snap-btn');
+
+  // Capture frame
+  canvas.width  = vid.videoWidth  || 640;
+  canvas.height = vid.videoHeight || 480;
+  const ctx = canvas.getContext('2d');
+  ctx.translate(canvas.width, 0); ctx.scale(-1, 1); // mirror
+  ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+  flash();
+
+  capturedDataURL = canvas.toDataURL('image/jpeg', 0.92);
+
+  // Stop startup camera
+  if (startupStream) { startupStream.getTracks().forEach(t => t.stop()); startupStream = null; }
+
+  // Switch to gallery + run face search
+  skipFaceScan();  // hides the startup screen
+  btn.disabled = true;
+
+  // Now run the face search in a small delay to let gallery render
+  setTimeout(() => runFaceSearchFromDataURL(capturedDataURL, true), 400);
+}
+
+function skipFaceScan() {
+  const screen = document.getElementById('face-scan-screen');
+  screen.style.display = 'none';
+  if (startupStream) { startupStream.getTracks().forEach(t => t.stop()); startupStream = null; }
+  renderAlbums();
+  renderGrid();
+}
+
+// ═══════════════════════════════════════════════
+// FACE RECOGNITION — shared engine
+// ═══════════════════════════════════════════════
+async function ensureFaceAPI() {
+  if (faceReady) return true;
+  try {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js';
+    document.head.appendChild(s);
+    await new Promise((res, rej) => { s.onload = res; s.onerror = rej; });
+    await Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+      faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+    ]);
+    faceReady = true; return true;
+  } catch(e) { console.error(e); return false; }
+}
+
+async function runFaceSearchFromDataURL(dataURL, showBanner) {
+  // If gallery has photos, show a status toast and search
+  if (!photos.length) {
+    if (showBanner) toast('Camera captured ✓ — Upload photos first, then use Find My Photos 🔍');
+    return;
+  }
+
+  // Show a persistent status in the gallery header area
+  if (showBanner) toast('📸 Face captured! Searching your photos…');
+
+  // Load the captured image as an HTMLImageElement
+  const selfieImg = await new Promise((res, rej) => {
+    const i = new Image(); i.crossOrigin = 'anonymous';
+    i.onload = () => res(i); i.onerror = rej; i.src = dataURL;
+  });
+
+  const ok = await ensureFaceAPI();
+  if (!ok) { toast('⚠ Could not load face models. Try Find My Photos manually.'); return; }
+
+  const selfieD = await faceapi
+    .detectSingleFace(selfieImg, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+    .withFaceLandmarks().withFaceDescriptor();
+
+  if (!selfieD) { toast('⚠ No face detected in capture. Try Find My Photos with better lighting.'); return; }
+
+  const matches = [];
+  for (let i = 0; i < photos.length; i++) {
+    const p = photos[i];
+    try {
+      const el   = await loadImg(imgUrl(p.id, 600));
+      const dets = await faceapi
+        .detectAllFaces(el, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+        .withFaceLandmarks().withFaceDescriptors();
+      if (dets.length) {
+        const dists = dets.map(d => faceapi.euclideanDistance(selfieD.descriptor, d.descriptor));
+        if (Math.min(...dists) < 0.5) matches.push({ ...p, matched: true });
+      }
+    } catch(e) {}
+  }
+
+  if (!matches.length) {
+    toast('😕 No matching photos found. Try Find My Photos with a clearer shot.');
+    return;
+  }
+  toast(`✓ Found ${matches.length} photo${matches.length > 1 ? 's' : ''} with your face! 🌸`);
+  renderGrid(matches);
+  window._faceMatches = matches;
+}
+
+// ═══════════════════════════════════════════════
+// FACE MODAL (nav "Find My Photos")
+// ═══════════════════════════════════════════════
+function openFaceModal() {
+  document.getElementById('face-modal').classList.add('open');
+  switchFaceTab('camera');
+}
+function closeFaceModal() {
+  document.getElementById('face-modal').classList.remove('open');
+  stopModalCamera();
+}
+
+function switchFaceTab(tab) {
+  document.getElementById('face-tab-camera').style.display  = tab === 'camera'  ? 'block' : 'none';
+  document.getElementById('face-tab-browse').style.display  = tab === 'browse'  ? 'block' : 'none';
+  document.getElementById('tab-a').classList.toggle('active', tab === 'camera');
+  document.getElementById('tab-b').classList.toggle('active', tab === 'browse');
+  if (tab === 'camera')  startModalCamera();
+  else                   { stopModalCamera(); initBrowse(); }
+}
+
+async function startModalCamera() {
+  const btn = document.getElementById('modal-snap-btn');
+  const vid = document.getElementById('modal-video');
+  const captured = document.getElementById('modal-captured');
+  // reset
+  captured.style.display = 'none'; captured.src = '';
+  document.getElementById('modal-cam-zone').style.display = 'block';
+  document.getElementById('modal-find-btn').disabled = true;
+  btn.disabled = true;
+  try {
+    modalStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    vid.srcObject = modalStream;
+    await vid.play();
+    btn.disabled = false;
+  } catch(e) {
+    btn.disabled = true;
+    const isFile = location.protocol === 'file:';
+    const isHTTP = location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
+    let msg = '';
+    if (isFile) {
+      msg = '📁 Camera doesn\'t work when the file is opened directly.<br>Please host this site online (Netlify, GitHub Pages) or use <strong>VS Code Live Server</strong>.';
+    } else if (isHTTP) {
+      msg = '🔒 Camera requires <strong>HTTPS</strong>. Please host this site on a secure URL.';
+    } else if (e.name === 'NotAllowedError') {
+      msg = '🚫 Camera permission denied.<br>Click the <strong>🔒 lock icon</strong> in your address bar → set Camera to <strong>Allow</strong> → refresh.';
+    } else if (e.name === 'NotFoundError') {
+      msg = '📷 No camera detected on this device.';
+    } else {
+      msg = '⚠ Camera unavailable. Try refreshing the page.';
+    }
+    document.getElementById('modal-cam-zone').innerHTML = `<div style="padding:1.5rem;text-align:center;font-size:.78rem;color:var(--rose-light);line-height:1.75">${msg}</div>`;
+  }
+}
+
+function stopModalCamera() {
+  if (modalStream) { modalStream.getTracks().forEach(t => t.stop()); modalStream = null; }
+}
+
+function modalSnap() {
+  const vid    = document.getElementById('modal-video');
+  const canvas = document.getElementById('snap-canvas');
+  canvas.width  = vid.videoWidth  || 640;
+  canvas.height = vid.videoHeight || 480;
+  const ctx = canvas.getContext('2d');
+  ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+  ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+  flash();
+  capturedDataURL = canvas.toDataURL('image/jpeg', 0.92);
+
+  // Show captured preview
+  const preview = document.getElementById('modal-captured');
+  preview.src = capturedDataURL;
+  preview.style.display = 'block';
+  document.getElementById('modal-cam-zone').style.display = 'none';
+  document.getElementById('modal-find-btn').disabled = false;
+  stopModalCamera();
+}
+
+async function findMyPhotos() {
+  const st  = document.getElementById('face-status');
+  const res = document.getElementById('face-results');
+  const btn = document.getElementById('modal-find-btn');
+
+  if (!capturedDataURL) { toast('Please capture a photo first.'); return; }
+
+  st.style.display = 'flex'; st.className = 'face-status busy';
+  st.innerHTML = '<span class="spin"></span> Loading face recognition models…';
+  btn.disabled = true; res.innerHTML = '';
+
+  const ok = await ensureFaceAPI();
+  if (!ok) { st.className = 'face-status err'; st.textContent = '⚠ Could not load face models. Check your internet.'; btn.disabled = false; return; }
+
+  st.innerHTML = '<span class="spin"></span> Detecting your face…';
+  const selfieImg = await new Promise((res2, rej) => {
+    const i = new Image(); i.crossOrigin = 'anonymous';
+    i.onload = () => res2(i); i.onerror = rej; i.src = capturedDataURL;
+  });
+
+  let selfieD;
+  try {
+    selfieD = await faceapi
+      .detectSingleFace(selfieImg, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+      .withFaceLandmarks().withFaceDescriptor();
+  } catch(e) {}
+
+  if (!selfieD) { st.className = 'face-status err'; st.textContent = '⚠ No face detected. Try again with better lighting.'; btn.disabled = false; return; }
+
+  const matches = [];
+  for (let i = 0; i < photos.length; i++) {
+    const p = photos[i];
+    try {
+      const el   = await loadImg(imgUrl(p.id, 600));
+      const dets = await faceapi
+        .detectAllFaces(el, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+        .withFaceLandmarks().withFaceDescriptors();
+      if (dets.length) {
+        const dists = dets.map(d => faceapi.euclideanDistance(selfieD.descriptor, d.descriptor));
+        if (Math.min(...dists) < 0.5) matches.push({ ...p, matched: true });
+      }
+    } catch(e) {}
+    if ((i + 1) % 5 === 0)
+      st.innerHTML = `<span class="spin"></span> Scanned ${i + 1} / ${photos.length}…`;
+  }
+
+  btn.disabled = false;
+  if (!matches.length) { st.className = 'face-status err'; st.textContent = '😕 No matching photos found. Try again with a different angle.'; return; }
+  st.className = 'face-status ok';
+  st.textContent = `✓ Found ${matches.length} photo${matches.length > 1 ? 's' : ''} with your face!`;
+
+  window._faceMatches = matches.slice();
+  res.innerHTML = window._faceMatches.map((p, i) => `
+    <div class="face-thumb" onclick="viewFaceMatch(${i})">
+      <img src="${imgUrl(p.id, 300)}" loading="lazy" alt="">
+    </div>`).join('');
+}
+
+function viewFaceMatch(i) { closeFaceModal(); renderGrid(window._faceMatches); openLB(i); }
+
+// ── Browse by Face ──
+let browseLoaded = false;
+async function initBrowse() {
+  if (browseLoaded) return;
+  const st = document.getElementById('browse-status');
+  const c  = document.getElementById('browse-clusters');
+  st.style.display = 'flex';
+  if (!photos.length) { st.className = 'face-status err'; st.textContent = 'No photos uploaded yet.'; return; }
+
+  st.innerHTML = '<span class="spin"></span> Loading face recognition models…';
+  const ok = await ensureFaceAPI();
+  if (!ok) { st.className = 'face-status err'; st.textContent = '⚠ Could not load face models.'; return; }
+
+  const cap = Math.min(photos.length, 60);
+  st.innerHTML = `<span class="spin"></span> Scanning ${cap} photos for faces…`;
+  const withFaces = [];
+  for (let i = 0; i < cap; i++) {
+    const p = photos[i];
+    try {
+      const el   = await loadImg(imgUrl(p.id, 400));
+      const dets = await faceapi.detectAllFaces(el, new faceapi.TinyFaceDetectorOptions({ inputSize: 320 }));
+      if (dets.length) withFaces.push({ ...p, fc: dets.length });
+    } catch(e) {}
+    if ((i + 1) % 10 === 0)
+      st.innerHTML = `<span class="spin"></span> Scanned ${i + 1} / ${cap}…`;
+  }
+
+  st.style.display = 'none';
+  if (!withFaces.length) { c.innerHTML = '<div class="face-status err">No faces detected in photos.</div>'; browseLoaded = true; return; }
+
+  const groups = { 'Solo shots (1 face)': [], 'Small group (2–3)': [], 'Group photo (4+)': [] };
+  withFaces.forEach(p => {
+    if (p.fc === 1) groups['Solo shots (1 face)'].push(p);
+    else if (p.fc <= 3) groups['Small group (2–3)'].push(p);
+    else groups['Group photo (4+)'].push(p);
+  });
+
+  c.innerHTML = Object.entries(groups).filter(([, l]) => l.length).map(([label, list]) => `
+    <div class="cluster-label">👥 ${label} — ${list.length} photo${list.length > 1 ? 's' : ''}</div>
+    <div class="cluster-grid">
+      ${list.map((p, i) => `<div class="cluster-thumb" onclick="viewBrowse(${JSON.stringify(list).replace(/"/g, '&quot;')},${i})"><img src="${imgUrl(p.id, 200)}" loading="lazy" alt=""></div>`).join('')}
+    </div>`).join('');
+  browseLoaded = true;
+}
+
+function viewBrowse(list, i) { closeFaceModal(); renderGrid(list); openLB(i); }
+
+// ═══════════════════════════════════════════════
+// ALBUMS
+// ═══════════════════════════════════════════════
+function renderAlbums() {
+  const bar = document.getElementById('albums-bar');
+  const sel = document.getElementById('upload-album');
+  bar.innerHTML = `<button class="album-pill ${currentAlbum === 'All' ? 'active' : ''}" onclick="filterAlbum('All',this)">All Photos</button>`;
+  albums.forEach(a => bar.innerHTML += `<button class="album-pill ${currentAlbum === a ? 'active' : ''}" onclick="filterAlbum(${JSON.stringify(a)},this)">${a}</button>`);
+  if (isAdmin) bar.innerHTML += `<button class="album-pill-add" onclick="openAlbumModal()">+ New Album</button>`;
+  sel.innerHTML = '<option value="general">— Select album —</option>';
+  albums.forEach(a => sel.innerHTML += `<option value="${a}">${a}</option>`);
+}
+function filterAlbum(name, btn) {
+  currentAlbum = name;
+  document.querySelectorAll('.album-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderGrid();
+}
+function openAlbumModal() { document.getElementById('album-modal').classList.add('open'); setTimeout(() => document.getElementById('album-name-input').focus(), 80); }
+function closeAlbumModal() { document.getElementById('album-modal').classList.remove('open'); document.getElementById('album-name-input').value = ''; }
+function createAlbum() {
+  const n = document.getElementById('album-name-input').value.trim();
+  if (!n) return;
+  if (!albums.includes(n)) { albums.push(n); saveAlbms(); renderAlbums(); }
+  closeAlbumModal(); toast(`Album "${n}" created ✦`);
+}
+
+// ═══════════════════════════════════════════════
+// GRID
+// ═══════════════════════════════════════════════
+function renderGrid(subset) {
+  const list = subset || (currentAlbum === 'All' ? photos : photos.filter(p => p.album === currentAlbum));
+  visiblePhotos = list;
+  document.getElementById('section-heading').textContent = subset ? 'Face Match Results' : (currentAlbum === 'All' ? 'All Photos' : currentAlbum);
+  document.getElementById('photo-count').textContent = list.length + ' photo' + (list.length !== 1 ? 's' : '');
+  const g = document.getElementById('photo-grid');
+  if (!list.length) {
+    const msg = isAdmin
+      ? 'No photos here yet.<br>Click <strong>+ Upload</strong> to add memories!'
+      : 'No photos here yet.<br>Check back soon! 🌸';
+    g.innerHTML = `<div class="empty-state"><div class="empty-icon">🌸</div><p>${msg}</p></div>`;
+    return;
+  }
+  g.innerHTML = list.map((p, i) => `
+    <div class="photo-item" onclick="openLB(${i})">
+      <img src="${imgUrl(p.id, 500)}" alt="${p.name}" loading="lazy">
+      <div class="photo-hover">
+        <span class="photo-hover-name">${p.name}</span>
+        <button class="photo-hover-dl" onclick="event.stopPropagation();dlPhoto('${p.id}','${p.name}')">⬇ Save</button>
+      </div>
+      ${p.matched ? '<div class="match-badge">✓ Match</div>' : ''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// UPLOAD
+// ═══════════════════════════════════════════════
+function openUpload() { renderAlbums(); document.getElementById('upload-modal').classList.add('open'); }
+function closeUpload() { document.getElementById('upload-modal').classList.remove('open'); pendingFiles = []; updateQueue(); }
+function onDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').classList.add('over'); }
+function onDragLeave() { document.getElementById('drop-zone').classList.remove('over'); }
+function onDrop(e) { e.preventDefault(); document.getElementById('drop-zone').classList.remove('over'); handleFiles(e.dataTransfer.files); }
+function onFileSelect(e) { handleFiles(e.target.files); e.target.value = ''; }
+function handleFiles(files) { Array.from(files).forEach(f => { if (f.type.startsWith('image/')) pendingFiles.push(f); }); updateQueue(); }
+function updateQueue() {
+  const q   = document.getElementById('upload-queue');
+  const btn = document.getElementById('do-upload-btn');
+  q.innerHTML = pendingFiles.map(f => `<div class="queue-item"><span class="q-icon">✦</span>${f.name}</div>`).join('');
+  btn.disabled = !pendingFiles.length;
+}
+
+async function doUpload() {
+  if (!pendingFiles.length) return;
+  const album = document.getElementById('upload-album').value || 'general';
+  const btn = document.getElementById('do-upload-btn');
+  const pw  = document.getElementById('prog-wrap');
+  const pb  = document.getElementById('prog-bar');
+  const pl  = document.getElementById('prog-label');
+  btn.disabled = true; pw.style.display = 'block';
+  let done = 0; const total = pendingFiles.length;
+  for (const f of pendingFiles) {
+    try {
+      pl.textContent = `Uploading ${done + 1} of ${total}: ${f.name}`;
+      const fd = new FormData();
+      fd.append('file', f);
+      fd.append('upload_preset', PRESET);
+      fd.append('folder', `wedding_sharma/${album}`);
+      fd.append('tags', album);
+      const r = await fetch(UP_URL, { method: 'POST', body: fd });
+      const d = await r.json();
+      if (d.public_id) {
+        photos.push({ id: d.public_id, name: f.name.replace(/\.[^.]+$/, ''), album, url: d.secure_url });
+      }
+    } catch(e) { console.error(e); }
+    done++; pb.style.width = Math.round((done / total) * 100) + '%';
+  }
+  saveMeta(); renderGrid(); closeUpload();
+  pendingFiles = []; pw.style.display = 'none'; pb.style.width = '0'; btn.disabled = false;
+  toast(`${done} photo${done > 1 ? 's' : ''} uploaded to Cloudinary ☁`);
+}
+
+// ═══════════════════════════════════════════════
+// LIGHTBOX
+// ═══════════════════════════════════════════════
+function openLB(i) { lbIdx = i; renderLB(); document.getElementById('lightbox').classList.add('open'); document.addEventListener('keydown', lbKey); }
+function closeLightbox() { stopSS(); document.getElementById('lightbox').classList.remove('open'); document.removeEventListener('keydown', lbKey); }
+function renderLB() {
+  const p = visiblePhotos[lbIdx];
+  document.getElementById('lb-img').src = imgUrl(p.id, 1400);
+  document.getElementById('lb-name').textContent = p.name + (p.album && p.album !== 'general' ? ' · ' + p.album : '');
+  document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + visiblePhotos.length;
+  const n = Math.min(visiblePhotos.length, 14);
+  document.getElementById('ss-dots').innerHTML = Array.from({ length: n }, (_, i) =>
+    `<div class="ss-dot ${i === lbIdx % n ? 'active' : ''}" onclick="goLB(${i})"></div>`).join('');
+}
+function navLB(d) { lbIdx = (lbIdx + d + visiblePhotos.length) % visiblePhotos.length; renderLB(); }
+function goLB(i) { lbIdx = i; renderLB(); }
+function lbKey(e) { if (e.key === 'ArrowRight') navLB(1); else if (e.key === 'ArrowLeft') navLB(-1); else if (e.key === 'Escape') closeLightbox(); }
+function startSlideshow() { if (!visiblePhotos.length) { toast('No photos yet'); return; } openLB(0); beginSS(); }
+function toggleSS() { if (ssTimer) { stopSS(); document.getElementById('lb-ss-btn').textContent = '▶ Slideshow'; } else beginSS(); }
+function beginSS() { ssTimer = setInterval(() => navLB(1), 3200); document.getElementById('lb-ss-btn').textContent = '⏸ Pause'; }
+function stopSS() { clearInterval(ssTimer); ssTimer = null; document.getElementById('lb-ss-btn').textContent = '▶ Slideshow'; }
+function downloadCurrent() { dlPhoto(visiblePhotos[lbIdx].id, visiblePhotos[lbIdx].name); }
+function dlPhoto(id, name) { const a = document.createElement('a'); a.href = imgFull(id); a.download = name + '.jpg'; a.target = '_blank'; a.click(); }
+</script>
+</body>
+</html>
